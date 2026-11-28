@@ -503,7 +503,7 @@ int main(int argc, char** argv) {
                 "/vis/open TSG_OFFSCREEN 1600x1200",
                 "/vis/tsg/offscreen/set/file " + imagePath.string(),
                 "/vis/drawVolume",
-                "/vis/geometry/set/visibility World 0",
+                "/vis/geometry/set/visibility WorldLogical false",
                 "/vis/viewer/set/background 1 1 1",
                 "/vis/viewer/set/style surface",
                 "/vis/viewer/set/viewpointThetaPhi 70 20",
