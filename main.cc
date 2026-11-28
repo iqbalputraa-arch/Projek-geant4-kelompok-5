@@ -515,7 +515,7 @@ int main(int argc, char** argv) {
                 const auto status = uiManager->ApplyCommand(command);
                 if (status != 0) {
                     std::cerr << "Geant4 visualization command failed (" << status
-                              << "): " << command << "\\n";
+                              << "): " << command << "\n";
                     return 1;
                 }
             }
@@ -524,10 +524,10 @@ int main(int argc, char** argv) {
             const auto status = uiManager->ApplyCommand("/vis/viewer/rebuild");
             if (status != 0) {
                 std::cerr << "Could not export Geant4 image to "
-                          << imagePath.string() << "\\n";
+                          << imagePath.string() << "\n";
                 return 1;
             }
-            std::cout << "Geant4 image exported to " << imagePath.string() << "\\n";
+            std::cout << "Geant4 image exported to " << imagePath.string() << "\n";
         } else {
             char* uiArguments[] = {argv[0], nullptr};
             ui = new G4UIExecutive(1, uiArguments);
