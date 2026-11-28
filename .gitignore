@@ -1,0 +1,14 @@
+# Geant4/CMake build products
+/build/
+CMakeFiles/
+CMakeCache.txt
+cmake_install.cmake
+Makefile
+
+# Per-run output and Python cache
+/results.csv
+__pycache__/
+*.py[cod]
+
+# Optional PDF export generated from the Geant4 plot window
+/results/project5_sweep/project5_plots.pdf
