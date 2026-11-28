@@ -505,11 +505,11 @@ int main(int argc, char** argv) {
                 "/vis/drawVolume",
                 "/vis/geometry/set/visibility WorldLogical 0",
                 "/vis/viewer/set/background 1 1 1",
-                "/vis/viewer/set/style surface",
+                "/vis/viewer/set/style wireframe",
                 "/vis/viewer/set/viewpointThetaPhi 70 20",
                 "/vis/viewer/zoom 1.5",
                 "/vis/scene/add/trajectories smooth",
-                "/vis/scene/endOfEventAction accumulate"
+                "/vis/scene/endOfEventAction accumulate 100"
             };
             for (const auto& command : commands) {
                 const auto status = uiManager->ApplyCommand(command);
