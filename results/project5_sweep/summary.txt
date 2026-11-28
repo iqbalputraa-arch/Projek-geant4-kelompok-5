@@ -1,0 +1,9 @@
+Geant4 Project 5: Lead vs Concrete Shielding
+Gamma energy: 1.25 MeV (representative Co-60 gamma)
+Transmission: uncollided primary gamma count / incident gamma count
+Events per material and thickness: 10000
+Thickness scan: 1 to 10 cm, step 1 cm
+
+Estimated thickness for 50% transmission (linear interpolation between scan points):
+G4_Pb: density 11.35 g/cm3; T=0.5 thickness 1.113 cm
+G4_CONCRETE: density 2.3 g/cm3; T=0.5 thickness 5.283 cm
