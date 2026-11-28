@@ -61,6 +61,16 @@ To refine a region of the scan, increase the event count and reduce the thicknes
 python3 scripts/run_sweep.py --min-cm 3 --max-cm 8 --step-cm 0.25 --events 100000
 ```
 
+## Export a Geant4 geometry and track image
+
+Create a high-resolution PNG from Geant4 itself (the shield and simulated gamma tracks, not a data plot):
+
+```bash
+./build/Project5 --image results/project5_sweep/shield_geometry.png G4_Pb 5 1000
+```
+
+Use `G4_CONCRETE` in place of `G4_Pb` to render the concrete shield. Change `5` to the shield thickness in cm and `1000` to the number of events. The image is saved at 1600 x 1200 pixels with a white background.
+
 ## Display the plots in Geant4
 
 After generating the scan:
