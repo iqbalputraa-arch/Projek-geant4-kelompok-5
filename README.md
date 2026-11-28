@@ -87,6 +87,15 @@ To export the Geant4 plot window to a vector PDF while opening it:
 ./build/Project5Plot results/project5_sweep/transmission_vs_thickness.csv results/project5_sweep/project5_plots.pdf
 ```
 
+## Example outputs
+
+The repository includes a Geant4-rendered lead shield image (5 cm, 1,000 simulated events) and the generated transmission plots.
+
+![Geant4 shield geometry and gamma tracks](results/project5_sweep/shield_geometry.png)
+
+- [Open the transmission plot (SVG)](results/project5_sweep/transmission_vs_thickness.svg)
+- [Download the Geant4 plot PDF](results/project5_sweep/project5_plots.pdf)
+
 ## Project files
 
 - `main.cc` - Geant4 shield geometry, 1.25 MeV gamma source, and transmission scoring.
