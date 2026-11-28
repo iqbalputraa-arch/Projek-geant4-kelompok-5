@@ -32,6 +32,7 @@
 #include <filesystem>
 #include <string>
 #include <cmath>
+#include <vector>
 
 const G4double GAMMA_ENERGY = 1.25 * MeV;
 
@@ -419,12 +420,14 @@ private:
 int main(int argc, char** argv) {
 
     const bool visualize = argc > 1 && std::string(argv[1]) == "--vis";
-    const int firstArgument = visualize ? 2 : 1;
+    const bool exportImage = argc > 1 && std::string(argv[1]) == "--image";
+    const int firstArgument = visualize ? 2 : (exportImage ? 3 : 1);
     if (argc != firstArgument + 3) {
         std::cout
             << "Usage:\n"
             << "  ./Project5 material thickness_cm events\n"
-            << "  ./Project5 --vis material thickness_cm events\n";
+            << "  ./Project5 --vis material thickness_cm events\n"
+            << "  ./Project5 --image output.png material thickness_cm events\n";
         return 1;
     }
 
@@ -485,20 +488,57 @@ int main(int argc, char** argv) {
 
     G4VisExecutive* visManager = nullptr;
     G4UIExecutive* ui = nullptr;
-    if (visualize) {
+    if (visualize || exportImage) {
         visManager = new G4VisExecutive();
         visManager->Initialize();
-        char* uiArguments[] = {argv[0], nullptr};
-        ui = new G4UIExecutive(1, uiArguments);
-
         auto uiManager = G4UImanager::GetUIpointer();
-        uiManager->ApplyCommand("/vis/open OGL");
-        uiManager->ApplyCommand("/vis/drawVolume");
-        uiManager->ApplyCommand("/vis/viewer/set/viewpointVector 1 1 1");
-        uiManager->ApplyCommand("/vis/scene/add/trajectories smooth");
-        uiManager->ApplyCommand("/vis/scene/endOfEventAction accumulate");
-        uiManager->ApplyCommand("/run/beamOn " + std::to_string(events));
-        ui->SessionStart();
+
+        if (exportImage) {
+            const std::filesystem::path imagePath(argv[2]);
+            if (imagePath.has_parent_path()) {
+                std::filesystem::create_directories(imagePath.parent_path());
+            }
+
+            const std::vector<G4String> commands = {
+                "/vis/open TSG_OFFSCREEN 1600x1200",
+                "/vis/tsg/offscreen/set/file " + imagePath.string(),
+                "/vis/drawVolume",
+                "/vis/geometry/set/visibility World 0",
+                "/vis/viewer/set/background 1 1 1",
+                "/vis/viewer/set/style surface",
+                "/vis/viewer/set/viewpointThetaPhi 70 20",
+                "/vis/viewer/zoom 1.5",
+                "/vis/scene/add/trajectories smooth",
+                "/vis/scene/endOfEventAction accumulate"
+            };
+            for (const auto& command : commands) {
+                const auto status = uiManager->ApplyCommand(command);
+                if (status != 0) {
+                    std::cerr << "Geant4 visualization command failed (" << status
+                              << "): " << command << "\\n";
+                    return 1;
+                }
+            }
+
+            runManager->BeamOn(events);
+            const auto status = uiManager->ApplyCommand("/vis/viewer/rebuild");
+            if (status != 0) {
+                std::cerr << "Could not export Geant4 image to "
+                          << imagePath.string() << "\\n";
+                return 1;
+            }
+            std::cout << "Geant4 image exported to " << imagePath.string() << "\\n";
+        } else {
+            char* uiArguments[] = {argv[0], nullptr};
+            ui = new G4UIExecutive(1, uiArguments);
+            uiManager->ApplyCommand("/vis/open OGL");
+            uiManager->ApplyCommand("/vis/drawVolume");
+            uiManager->ApplyCommand("/vis/viewer/set/viewpointVector 1 1 1");
+            uiManager->ApplyCommand("/vis/scene/add/trajectories smooth");
+            uiManager->ApplyCommand("/vis/scene/endOfEventAction accumulate");
+            uiManager->ApplyCommand("/run/beamOn " + std::to_string(events));
+            ui->SessionStart();
+        }
     } else {
         runManager->BeamOn(events);
     }
